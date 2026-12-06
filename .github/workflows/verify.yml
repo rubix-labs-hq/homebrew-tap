@@ -1,0 +1,58 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tap:
+    runs-on: macos-15
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Link tap into Homebrew
+        run: |
+          set -euo pipefail
+          tap_parent="$(brew --repository)/Library/Taps/rubix-labs-hq"
+          mkdir -p "$tap_parent"
+          rm -rf "$tap_parent/homebrew-tap"
+          ln -s "$GITHUB_WORKSPACE" "$tap_parent/homebrew-tap"
+          if grep -qx "trust" < <(brew commands --quiet); then
+            brew trust rubix-labs-hq/tap
+          fi
+
+      - name: Check tap style
+        run: brew style rubix-labs-hq/tap
+
+      - name: Audit casks and formulas
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          if [[ -d Casks ]]; then
+            for cask in Casks/*.rb; do
+              token="$(basename "$cask" .rb)"
+              echo "Auditing cask rubix-labs-hq/tap/$token"
+              brew audit --cask --strict --online "rubix-labs-hq/tap/$token"
+            done
+          fi
+          if [[ -d Formula ]]; then
+            for formula in Formula/*.rb; do
+              name="$(basename "$formula" .rb)"
+              echo "Auditing formula rubix-labs-hq/tap/$name"
+              brew audit --strict --online "rubix-labs-hq/tap/$name"
+            done
+          fi
