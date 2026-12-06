@@ -17,8 +17,8 @@ cask "arya" do
   app "Arya.app"
 
   zap trash: [
+    "~/.arya",
     "~/Library/Application Support/Reel",
     "~/Library/Preferences/app.reel.Reel.plist",
-    "~/.arya",
   ]
 end
