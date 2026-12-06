@@ -2,8 +2,7 @@ cask "arya" do
   version "1.4.5"
   sha256 "5d45cd19f4d8b2d851e6d0b63a4a5dbfd03f3bf3481eaabe23683e14f2bc2680"
 
-  url "https://github.com/rubix-labs-hq/arya/releases/download/v#{version}/Arya-#{version}.dmg",
-      verified: "github.com/rubix-labs-hq/arya/"
+  url "https://github.com/rubix-labs-hq/arya/releases/download/v#{version}/Arya-#{version}.dmg"
   name "Arya"
   desc "Open-source video, color, motion and shorts editor with an optional AI assistant"
   homepage "https://editwitharya.app/"
@@ -13,7 +12,7 @@ cask "arya" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Arya.app"
 
