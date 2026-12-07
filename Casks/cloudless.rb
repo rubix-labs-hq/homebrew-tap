@@ -23,6 +23,8 @@ cask "cloudless" do
   zap trash: [
     "~/.cloudless",
     "~/Library/Application Support/Cloudless",
+    "~/Library/Caches/@cloudlessdesktop-updater",
+    "~/Library/Caches/ai.cloudless.desktop.ShipIt",
     "~/Library/Preferences/ai.cloudless.desktop.plist",
     "~/Library/Saved Application State/ai.cloudless.desktop.savedState",
   ]

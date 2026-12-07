@@ -31,6 +31,7 @@ cask "arya" do
   zap trash: [
     "~/.arya",
     "~/Library/Application Support/Reel",
+    "~/Library/Caches/app.reel.Reel",
     "~/Library/Preferences/app.reel.Reel.plist",
   ]
 end
