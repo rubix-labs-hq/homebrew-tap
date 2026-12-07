@@ -9,7 +9,19 @@ cask "arya" do
 
   livecheck do
     url :url
-    strategy :github_latest
+    regex(/^Arya[._-]v?(\d+(?:\.\d+)+)\.dmg$/i)
+    strategy :github_releases do |json, regex|
+      json.filter_map do |release|
+        next if release["draft"] || release["prerelease"]
+
+        release["assets"]&.filter_map do |asset|
+          match = asset["name"]&.match(regex)
+          next if match.blank?
+
+          match[1]
+        end
+      end.flatten
+    end
   end
 
   depends_on macos: :sonoma

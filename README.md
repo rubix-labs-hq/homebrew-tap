@@ -1,22 +1,28 @@
-# Homebrew Tap for Arya
+# Rubix Labs Homebrew Tap
 
-Install [Arya](https://editwitharya.app/) on macOS 14 (Sonoma) or later with Homebrew:
+Install Rubix Labs macOS apps with Homebrew:
 
-```sh
-brew install --cask rubix-labs-hq/tap/arya
-```
+| Cask | App | Minimum macOS | Install |
+| --- | --- | --- | --- |
+| `arya` | [Arya](https://editwitharya.app/) — open-source video, color, motion, and shorts editor | macOS 14 (Sonoma) | `brew install --cask rubix-labs-hq/tap/arya` |
+| `cloudless` | [Cloudless](https://becloudless.app/) — private local AI desktop app | macOS 13 (Ventura) | `brew install --cask rubix-labs-hq/tap/cloudless` |
+| `vibekit` | [Vibe Kit](https://aryarashid.github.io/vibekit/) — menu bar manager for local dev servers | macOS 14 (Sonoma) | `brew install --cask rubix-labs-hq/tap/vibekit` |
 
 Or tap once and install:
 
 ```sh
 brew tap rubix-labs-hq/tap
-brew install --cask arya
+brew install --cask arya cloudless vibekit
 ```
 
 To upgrade later:
 
 ```sh
-brew upgrade --cask arya
+brew upgrade --cask arya cloudless vibekit
 ```
 
-Source code and direct notarized DMG releases: https://github.com/rubix-labs-hq/arya
+## Releases
+
+- Arya: https://github.com/rubix-labs-hq/arya/releases
+- Cloudless: https://github.com/aryarashid/cloudless/releases
+- Vibe Kit: https://github.com/aryarashid/vibekit/releases
