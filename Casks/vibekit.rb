@@ -17,5 +17,15 @@ cask "vibekit" do
 
   app "Vibe Kit.app"
 
-  zap trash: "~/Library/Preferences/dev.vibekit.VibeKit.plist"
+  zap launchctl: "dev.vibekit.lid-sleep",
+      delete:    [
+        "/Library/Application Support/Vibe Kit",
+        "/Library/LaunchDaemons/dev.vibekit.lid-sleep.plist",
+        "/Library/PrivilegedHelperTools/dev.vibekit.lid-sleep",
+      ],
+      trash:     [
+        "~/Library/Application Support/VibeKit",
+        "~/Library/Logs/VibeKit",
+        "~/Library/Preferences/dev.vibekit.VibeKit.plist",
+      ]
 end
