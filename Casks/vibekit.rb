@@ -1,6 +1,6 @@
 cask "vibekit" do
-  version "1.4.10"
-  sha256 "fd9bde8283d525cfeb983ea5757d502528e3eee5f4ad8df76a6f6553d3b3ea2a"
+  version "1.4.11"
+  sha256 "edffc82522707dfc21fb6c2e23507c947e84730effa59982c5815a3e5f81cbdb"
 
   url "https://github.com/aryarashid/vibekit/releases/download/v#{version}/Vibe-Kit-#{version}.zip"
   name "Vibe Kit"
