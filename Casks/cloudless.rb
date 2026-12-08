@@ -1,9 +1,9 @@
 cask "cloudless" do
   arch arm: "arm64", intel: "x64"
 
-  version "2.7.10"
-  sha256 arm:   "0bf07d544ccb625823dd6ab049ac23b2e9b48f69a9228ec4e4e456a2e681d7d1",
-         intel: "794ba6f72ab0561375ae06d8d14275bbe6ddf0db8f366bf23846203afaa95317"
+  version "2.7.11"
+  sha256 arm:   "d93ab633dd709c11b6311bd87c91568971b0190186b8e2284d0c75f95ca5a6b4",
+         intel: "9b797669e7d03468447b7147ab18c66a263e32f2f21c94afc0264247448adf6f"
 
   url "https://github.com/aryarashid/cloudless/releases/download/v#{version}/Cloudless-#{version}-mac-#{arch}.dmg"
   name "Cloudless"
