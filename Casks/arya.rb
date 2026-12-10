@@ -1,6 +1,6 @@
 cask "arya" do
-  version "1.4.10"
-  sha256 "7c464c3e7092cb21bff279de12a3fdbaeb2baa8462c9a1f2035caf9f3f6b1b93"
+  version "1.4.11"
+  sha256 "d7b4bc8df037aa84102934350641d0af371d6c29b7f1b6e2a6eb5485d1a59836"
 
   url "https://github.com/rubix-labs-hq/arya/releases/download/v#{version}/Arya-#{version}.dmg"
   name "Arya"
